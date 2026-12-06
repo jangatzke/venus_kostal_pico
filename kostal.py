@@ -102,7 +102,7 @@ def read_settings() :
 		Kostal.password = ""
 
 	if parser.has_option('KOSTAL', 'max_retries'):
-		Kostal.max_retries = parser.get('KOSTAL', 'max_retries')
+		Kostal.max_retries = int(parser.get('KOSTAL', 'max_retries'))
 
 	if parser.has_option('KOSTAL', 'inverter_name'):
 		Kostal.inverter_name = parser.get('KOSTAL', 'inverter_name')

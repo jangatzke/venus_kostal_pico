@@ -87,6 +87,18 @@ and copy all files
 scp venus_kostal_pico/* root@venusip:/data/venus_kostal_pico/
 ```
 
+## Install (supervised, recommended)
+Instead of `rc.local`, the included `service/` directory provides a daemontools
+run script so Venus OS supervises and restarts the process automatically:
+```
+mkdir /data/venus_kostal_pico
+cp -a service /data/venus_kostal_pico/service
+chmod +x /data/venus_kostal_pico/service/run /data/venus_kostal_pico/service/log/run
+ln -s /data/venus_kostal_pico/service /service/venus_kostal_pico
+```
+Logs go to `/var/log/venus_kostal_pico` (multilog, 25 KB × 4 rotations — same
+pattern as all built-in Venus services). Remove the `rc.local` entry if present.
+
 ## VELib python
 VElib is necessary. Link the whole velib_python directory somewhere from venus into the directory of venus_kostal_pico or clone from https://github.com/victronenergy/velib_python.
 ```
